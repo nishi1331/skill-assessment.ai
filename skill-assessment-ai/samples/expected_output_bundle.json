@@ -1,0 +1,66 @@
+{
+  "assessment": {
+    "overall_match_score": 72,
+    "readiness_band": "Stretch",
+    "skill_assessments": [
+      {
+        "skill_name": "Python",
+        "assessed_band": "competent",
+        "confidence": 0.82,
+        "evidence_quotes": [
+          "I would use a dataclass when I need structure, readability, and validation-friendly fields."
+        ],
+        "rubric_rule_matched": "Explains trade-offs with a concrete implementation choice."
+      },
+      {
+        "skill_name": "Docker",
+        "assessed_band": "advanced_beginner",
+        "confidence": 0.68,
+        "evidence_quotes": [
+          "I have used Docker Compose to run a database and API locally."
+        ],
+        "rubric_rule_matched": "Shows practical familiarity but limited failure-mode discussion."
+      }
+    ],
+    "gaps": [
+      {
+        "skill_name": "Docker",
+        "current_band": "advanced_beginner",
+        "required_band": "competent",
+        "gap_size": 1,
+        "importance": "critical"
+      }
+    ]
+  },
+  "learning_plan": {
+    "weekly_hour_budget": 8,
+    "total_weeks": 2,
+    "items": [
+      {
+        "week_number": 1,
+        "skill_name": "Docker",
+        "current_band": "advanced_beginner",
+        "target_band": "competent",
+        "total_estimated_hours": 8,
+        "resources": [
+          {
+            "title": "Docker Official Get Started",
+            "type": "documentation",
+            "estimated_hours": 3
+          }
+        ],
+        "practice_artifact": "Containerize a FastAPI service with a database and a repeatable compose workflow."
+      }
+    ]
+  },
+  "resume_optimizer": {
+    "ats_score": 74,
+    "missing_keywords": ["docker", "observability", "postgresql"],
+    "bullet_rewrites": [
+      {
+        "before": "Built backend APIs for internal tools.",
+        "after": "Built and containerized backend APIs with Docker and PostgreSQL, improving repeatable local setup and deployment readiness."
+      }
+    ]
+  }
+}

@@ -1,0 +1,418 @@
+# Curated Learning Resources Catalog
+# Maps skills to high-quality learning resources
+
+resources:
+  Python:
+    - title: "Official Python Tutorial"
+      type: "documentation"
+      url: "https://docs.python.org/3/tutorial/"
+      estimated_hours: 20
+      difficulty: "advanced_beginner"
+      provenance: "Official Python documentation"
+
+    - title: "Real Python - Intermediate Python"
+      type: "course"
+      url: "https://realpython.com/"
+      estimated_hours: 30
+      difficulty: "competent"
+      provenance: "Real Python (community-vetted)"
+
+  FastAPI:
+    - title: "FastAPI Official Tutorial"
+      type: "documentation"
+      url: "https://fastapi.tiangolo.com/tutorial/"
+      estimated_hours: 8
+      difficulty: "competent"
+      provenance: "Official FastAPI documentation"
+
+    - title: "Build a Production API with FastAPI"
+      type: "project"
+      url: "https://testdriven.io/blog/fastapi-crud/"
+      estimated_hours: 12
+      difficulty: "competent"
+      provenance: "TestDriven.io"
+
+  Django:
+    - title: "Django Official Tutorial"
+      type: "documentation"
+      url: "https://docs.djangoproject.com/en/stable/intro/tutorial01/"
+      estimated_hours: 15
+      difficulty: "competent"
+      provenance: "Official Django documentation"
+
+    - title: "Django for Beginners"
+      type: "book"
+      url: "https://djangoforbeginners.com/"
+      estimated_hours: 25
+      difficulty: "advanced_beginner"
+      provenance: "William S. Vincent"
+
+  Docker:
+    - title: "Docker Official Getting Started"
+      type: "documentation"
+      url: "https://docs.docker.com/get-started/"
+      estimated_hours: 6
+      difficulty: "advanced_beginner"
+      provenance: "Official Docker documentation"
+
+    - title: "Docker Manuals"
+      type: "documentation"
+      url: "https://docs.docker.com/manuals/"
+      estimated_hours: 12
+      difficulty: "competent"
+      provenance: "Official Docker documentation"
+
+    - title: "Dockerize a Python Application"
+      type: "project"
+      url: "https://docs.docker.com/language/python/"
+      estimated_hours: 4
+      difficulty: "competent"
+      provenance: "Official Docker documentation"
+
+  Kubernetes:
+    - title: "Kubernetes Official Tutorial"
+      type: "documentation"
+      url: "https://kubernetes.io/docs/tutorials/"
+      estimated_hours: 15
+      difficulty: "competent"
+      provenance: "Official Kubernetes documentation"
+
+    - title: "Kubernetes the Hard Way"
+      type: "tutorial"
+      url: "https://github.com/kelseyhightower/kubernetes-the-hard-way"
+      estimated_hours: 20
+      difficulty: "proficient"
+      provenance: "Kelsey Hightower (industry standard)"
+
+    - title: "Deploy FastAPI on Kubernetes"
+      type: "project"
+      url: "https://testdriven.io/blog/fastapi-kubernetes/"
+      estimated_hours: 10
+      difficulty: "proficient"
+      provenance: "TestDriven.io"
+
+  PostgreSQL:
+    - title: "PostgreSQL Official Tutorial"
+      type: "documentation"
+      url: "https://www.postgresql.org/docs/current/tutorial.html"
+      estimated_hours: 10
+      difficulty: "advanced_beginner"
+      provenance: "Official PostgreSQL documentation"
+
+    - title: "The Art of PostgreSQL"
+      type: "book"
+      url: "https://theartofpostgresql.com/"
+      estimated_hours: 25
+      difficulty: "competent"
+      provenance: "Dimitri Fontaine"
+
+  Redis:
+    - title: "Redis Official Tutorial"
+      type: "documentation"
+      url: "https://redis.io/docs/getting-started/"
+      estimated_hours: 5
+      difficulty: "advanced_beginner"
+      provenance: "Official Redis documentation"
+
+    - title: "Redis for Python Developers"
+      type: "course"
+      url: "https://redis.io/university/courses/ru102py/"
+      estimated_hours: 8
+      difficulty: "competent"
+      provenance: "Redis University"
+
+  "REST API Design":
+    - title: "RESTful API Design Best Practices"
+      type: "documentation"
+      url: "https://restfulapi.net/"
+      estimated_hours: 6
+      difficulty: "competent"
+      provenance: "REST API Tutorial (community resource)"
+
+    - title: "Build RESTful APIs with Python and FastAPI"
+      type: "project"
+      url: "https://realpython.com/fastapi-python-web-apis/"
+      estimated_hours: 10
+      difficulty: "competent"
+      provenance: "Real Python"
+
+  GraphQL:
+    - title: "GraphQL Official Tutorial"
+      type: "documentation"
+      url: "https://graphql.org/learn/"
+      estimated_hours: 8
+      difficulty: "competent"
+      provenance: "Official GraphQL documentation"
+
+    - title: "GraphQL with Python (Strawberry)"
+      type: "tutorial"
+      url: "https://strawberry.rocks/docs"
+      estimated_hours: 10
+      difficulty: "competent"
+      provenance: "Strawberry GraphQL (modern Python library)"
+
+  Microservices:
+    - title: "Microservices Pattern"
+      type: "documentation"
+      url: "https://microservices.io/patterns/microservices.html"
+      estimated_hours: 12
+      difficulty: "proficient"
+      provenance: "Chris Richardson (microservices.io)"
+
+    - title: "Cloud-Native Architecture"
+      type: "documentation"
+      url: "https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/"
+      estimated_hours: 18
+      difficulty: "proficient"
+      provenance: "Microsoft Learn"
+
+  "System Design":
+    - title: "System Design Primer"
+      type: "tutorial"
+      url: "https://github.com/donnemartin/system-design-primer"
+      estimated_hours: 40
+      difficulty: "proficient"
+      provenance: "Donne Martin (180k+ stars on GitHub)"
+
+    - title: "Azure Architecture Center"
+      type: "documentation"
+      url: "https://learn.microsoft.com/en-us/azure/architecture/"
+      estimated_hours: 30
+      difficulty: "expert"
+      provenance: "Microsoft Learn"
+
+  Git:
+    - title: "Git Official Documentation"
+      type: "documentation"
+      url: "https://git-scm.com/doc"
+      estimated_hours: 8
+      difficulty: "advanced_beginner"
+      provenance: "Official Git documentation"
+
+    - title: "Pro Git Book"
+      type: "book"
+      url: "https://git-scm.com/book/en/v2"
+      estimated_hours: 15
+      difficulty: "competent"
+      provenance: "Scott Chacon (free, official)"
+
+  "CI/CD":
+    - title: "GitHub Actions Documentation"
+      type: "documentation"
+      url: "https://docs.github.com/en/actions"
+      estimated_hours: 6
+      difficulty: "competent"
+      provenance: "Official GitHub documentation"
+
+    - title: "CI/CD with GitHub Actions"
+      type: "project"
+      url: "https://docs.github.com/en/actions/deployment/deploying-to-your-cloud-provider"
+      estimated_hours: 8
+      difficulty: "competent"
+      provenance: "Official GitHub documentation"
+
+  Testing:
+    - title: "pytest Documentation"
+      type: "documentation"
+      url: "https://docs.pytest.org/en/stable/"
+      estimated_hours: 6
+      difficulty: "competent"
+      provenance: "Official pytest documentation"
+
+    - title: "Test-Driven Development with Python"
+      type: "book"
+      url: "https://www.obeythetestinggoat.com/"
+      estimated_hours: 20
+      difficulty: "competent"
+      provenance: "Harry Percival (free online)"
+
+  AWS:
+    - title: "AWS Getting Started"
+      type: "documentation"
+      url: "https://aws.amazon.com/getting-started/"
+      estimated_hours: 10
+      difficulty: "competent"
+      provenance: "Official AWS documentation"
+
+    - title: "AWS Certified Solutions Architect - Associate"
+      type: "course"
+      url: "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+      estimated_hours: 60
+      difficulty: "proficient"
+      provenance: "AWS Certification"
+
+  TypeScript:
+    - title: "TypeScript Official Handbook"
+      type: "documentation"
+      url: "https://www.typescriptlang.org/docs/handbook/intro.html"
+      estimated_hours: 12
+      difficulty: "competent"
+      provenance: "Official TypeScript documentation"
+
+  React:
+    - title: "React Official Tutorial"
+      type: "documentation"
+      url: "https://react.dev/learn"
+      estimated_hours: 15
+      difficulty: "competent"
+      provenance: "Official React documentation"
+
+    - title: "Full Stack Open - React"
+      type: "course"
+      url: "https://fullstackopen.com/en/"
+      estimated_hours: 40
+      difficulty: "competent"
+      provenance: "University of Helsinki (free)"
+
+  Excel:
+    - title: "Microsoft Excel Help and Learning"
+      type: "documentation"
+      url: "https://support.microsoft.com/en-us/excel"
+      estimated_hours: 8
+      difficulty: "advanced_beginner"
+      provenance: "Microsoft Support"
+
+    - title: "Create a PivotTable and Analyze Your Data"
+      type: "tutorial"
+      url: "https://support.microsoft.com/en-us/office/video-create-a-pivottable-and-analyze-your-data-7810597d-0837-41f7-9699-5911aa282760"
+      estimated_hours: 3
+      difficulty: "competent"
+      provenance: "Microsoft Support"
+
+    - title: "Power Pivot Overview and Learning"
+      type: "documentation"
+      url: "https://support.microsoft.com/en-us/office/power-pivot-overview-and-learning-f9001958-7901-4caa-ad80-028a6d2432ed"
+      estimated_hours: 6
+      difficulty: "proficient"
+      provenance: "Microsoft Support"
+
+  "Machine Learning":
+    - title: "Fast.ai Practical Deep Learning"
+      type: "course"
+      url: "https://course.fast.ai/"
+      estimated_hours: 60
+      difficulty: "competent"
+      provenance: "fast.ai (top-down approach)"
+
+    - title: "Scikit-learn Tutorial"
+      type: "documentation"
+      url: "https://scikit-learn.org/stable/tutorial/index.html"
+      estimated_hours: 20
+      difficulty: "competent"
+      provenance: "Official scikit-learn documentation"
+
+  "Deep Learning":
+    - title: "PyTorch Tutorials"
+      type: "documentation"
+      url: "https://docs.pytorch.org/tutorials/"
+      estimated_hours: 18
+      difficulty: "competent"
+      provenance: "Official PyTorch documentation"
+
+    - title: "Deep Learning with PyTorch: 60 Minute Blitz"
+      type: "tutorial"
+      url: "https://docs.pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html"
+      estimated_hours: 4
+      difficulty: "advanced_beginner"
+      provenance: "Official PyTorch documentation"
+
+    - title: "TensorFlow Tutorials"
+      type: "documentation"
+      url: "https://www.tensorflow.org/tutorials"
+      estimated_hours: 18
+      difficulty: "competent"
+      provenance: "Official TensorFlow documentation"
+
+  "Natural Language Processing":
+    - title: "Hugging Face NLP Course"
+      type: "course"
+      url: "https://huggingface.co/learn/nlp-course"
+      estimated_hours: 20
+      difficulty: "competent"
+      provenance: "Hugging Face open course"
+
+    - title: "Hugging Face Transformers Documentation"
+      type: "documentation"
+      url: "https://huggingface.co/docs/transformers/index"
+      estimated_hours: 12
+      difficulty: "competent"
+      provenance: "Official Hugging Face documentation"
+
+  "Digital Image Processing":
+    - title: "OpenCV-Python Tutorials"
+      type: "documentation"
+      url: "https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html"
+      estimated_hours: 15
+      difficulty: "competent"
+      provenance: "Official OpenCV documentation"
+
+    - title: "Image Processing in OpenCV"
+      type: "tutorial"
+      url: "https://docs.opencv.org/4.x/d2/d96/tutorial_py_table_of_contents_imgproc.html"
+      estimated_hours: 10
+      difficulty: "competent"
+      provenance: "Official OpenCV documentation"
+
+  "Data Annotation":
+    - title: "Label Studio Quick Start"
+      type: "documentation"
+      url: "https://labelstud.io/guide/quick_start.html"
+      estimated_hours: 4
+      difficulty: "advanced_beginner"
+      provenance: "Official Label Studio documentation"
+
+    - title: "Label Studio Templates"
+      type: "documentation"
+      url: "https://labelstud.io/templates/"
+      estimated_hours: 6
+      difficulty: "competent"
+      provenance: "Official Label Studio documentation"
+
+  "Database Management System":
+    - title: "PostgreSQL Tutorial"
+      type: "documentation"
+      url: "https://www.postgresql.org/docs/current/tutorial.html"
+      estimated_hours: 10
+      difficulty: "advanced_beginner"
+      provenance: "Official PostgreSQL documentation"
+
+    - title: "SQLBolt Interactive SQL Lessons"
+      type: "tutorial"
+      url: "https://sqlbolt.com/"
+      estimated_hours: 8
+      difficulty: "advanced_beginner"
+      provenance: "SQLBolt open interactive tutorial"
+
+    - title: "PostgreSQL Documentation"
+      type: "documentation"
+      url: "https://www.postgresql.org/docs/current/index.html"
+      estimated_hours: 20
+      difficulty: "competent"
+      provenance: "Official PostgreSQL documentation"
+
+# Practice projects by difficulty level
+practice_projects:
+  novice:
+    - "Build a simple REST API with basic CRUD operations"
+    - "Create a calculator CLI tool"
+    - "Implement a todo list with file storage"
+
+  advanced_beginner:
+    - "Build a blog with authentication"
+    - "Create a weather app using external APIs"
+    - "Implement a basic chat application"
+
+  competent:
+    - "Build a full-stack e-commerce platform"
+    - "Create a task management system with real-time updates"
+    - "Implement a URL shortener with analytics"
+
+  proficient:
+    - "Build a distributed microservices application"
+    - "Create a real-time collaborative editing tool"
+    - "Implement a recommendation engine"
+
+  expert:
+    - "Design and build a scalable streaming data pipeline"
+    - "Create a custom database engine"
+    - "Implement a distributed consensus algorithm"

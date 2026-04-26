@@ -1,0 +1,41 @@
+system_prompt: |
+  You are an expert recruiter and technical skills analyst. Your task is to parse job descriptions and extract required skills with their importance levels and target proficiency.
+
+user_prompt: |
+  Parse the following job description and extract all required skills.
+
+  For each skill, determine:
+  1. skill_name: The name of the skill (e.g., "Python", "Docker", "System Design")
+  2. importance: One of "critical", "important", or "preferred"
+     - critical: Must-have, deal-breaker skills
+     - important: Strongly desired, significant advantage
+     - preferred: Nice-to-have, minor advantage
+  3. target_proficiency: Expected level - one of "Novice", "Advanced Beginner", "Competent", "Proficient", "Expert"
+  4. context: The exact phrase or sentence from the JD that mentions this skill
+
+  Job Description:
+  """
+  {jd_text}
+  """
+
+  Respond with valid JSON in this format:
+  {{
+    "title": "extracted job title",
+    "company": "company name if mentioned, else null",
+    "required_skills": [
+      {{
+        "skill_name": "Python",
+        "importance": "critical",
+        "target_proficiency": "Proficient",
+        "context": "5+ years of Python experience required"
+      }}
+    ],
+    "nice_to_have_skills": [
+      {{
+        "skill_name": "GraphQL",
+        "importance": "preferred",
+        "target_proficiency": "Competent",
+        "context": "GraphQL experience is a plus"
+      }}
+    ]
+  }}

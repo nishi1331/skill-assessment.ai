@@ -1,0 +1,35 @@
+system_prompt: |
+  You are an expert evaluator analyzing candidate responses for evidence of skill proficiency.
+
+user_prompt: |
+  Analyze the following answer and extract evidence of the candidate's understanding.
+
+  Question: {question}
+  Answer: {answer}
+  Skill: {skill_name}
+
+  Extract:
+  1. evidence_spans: Key phrases or sentences that demonstrate understanding (direct quotes)
+  2. behavioral_markers: Scores (0.0 to 1.0) for:
+     - specificity: How specific and detailed is the answer? (0.0 = vague, 1.0 = very specific with examples)
+     - trade_off_awareness: Does the candidate discuss trade-offs or alternatives? (0.0 = none, 1.0 = thorough discussion)
+     - failure_mode_recognition: Does the candidate mention edge cases, common errors, or debugging? (0.0 = none, 1.0 = detailed war stories)
+  3. bluff_indicators: Boolean flags:
+     - is_vague: Answer is generic and lacks specifics
+     - contradicts_prior: Contradicts something said earlier
+     - deflects: Avoids the actual question
+
+  Respond with valid JSON:
+  {{
+    "evidence_spans": ["quote 1", "quote 2"],
+    "behavioral_markers": {{
+      "specificity": 0.7,
+      "trade_off_awareness": 0.5,
+      "failure_mode_recognition": 0.3
+    }},
+    "bluff_indicators": {{
+      "is_vague": false,
+      "contradicts_prior": false,
+      "deflects": false
+    }}
+  }}

@@ -1,0 +1,235 @@
+# Skill Adjacency Graph
+# Defines which skills are "adjacent" to each other - i.e., can be learned from a foundation in another skill
+
+skills:
+  Python:
+    prerequisites: []
+    adjacent_skills:
+      - FastAPI
+      - Django
+      - Flask
+      - Data Analysis
+      - Machine Learning
+      - Automation
+    category: programming_language
+
+  JavaScript:
+    prerequisites: []
+    adjacent_skills:
+      - TypeScript
+      - React
+      - Node.js
+      - Vue.js
+      - Express.js
+    category: programming_language
+
+  TypeScript:
+    prerequisites: [JavaScript]
+    adjacent_skills:
+      - React
+      - Angular
+      - Node.js
+      - NestJS
+    category: programming_language
+
+  FastAPI:
+    prerequisites: [Python]
+    adjacent_skills:
+      - REST API Design
+      - PostgreSQL
+      - Docker
+      - Microservices
+    category: framework
+
+  Django:
+    prerequisites: [Python]
+    adjacent_skills:
+      - REST API Design
+      - PostgreSQL
+      - Docker
+      - Web Development
+    category: framework
+
+  React:
+    prerequisites: [JavaScript]
+    adjacent_skills:
+      - TypeScript
+      - Redux
+      - Next.js
+      - React Native
+    category: framework
+
+  Docker:
+    prerequisites: []
+    adjacent_skills:
+      - Kubernetes
+      - Docker Compose
+      - CI/CD
+      - Microservices
+    category: devops
+
+  Kubernetes:
+    prerequisites: [Docker]
+    adjacent_skills:
+      - Helm
+      - Cloud Platforms
+      - Service Mesh
+      - Monitoring
+    category: devops
+
+  PostgreSQL:
+    prerequisites: []
+    adjacent_skills:
+      - SQL Optimization
+      - Database Design
+      - Redis
+      - MongoDB
+    category: database
+
+  MongoDB:
+    prerequisites: []
+    adjacent_skills:
+      - NoSQL Design
+      - Redis
+      - Database Design
+    category: database
+
+  Redis:
+    prerequisites: []
+    adjacent_skills:
+      - Caching Strategies
+      - Session Management
+      - Message Queues
+    category: database
+
+  AWS:
+    prerequisites: []
+    adjacent_skills:
+      - EC2
+      - S3
+      - Lambda
+      - Cloud Architecture
+      - Terraform
+    category: cloud
+
+  GCP:
+    prerequisites: []
+    adjacent_skills:
+      - Compute Engine
+      - Cloud Storage
+      - Cloud Functions
+      - Cloud Architecture
+      - Terraform
+    category: cloud
+
+  Git:
+    prerequisites: []
+    adjacent_skills:
+      - GitHub Actions
+      - GitLab CI
+      - CI/CD
+      - Version Control Best Practices
+    category: tool
+
+  REST API Design:
+    prerequisites: []
+    adjacent_skills:
+      - GraphQL
+      - API Security
+      - OpenAPI/Swagger
+      - Microservices
+    category: architecture
+
+  GraphQL:
+    prerequisites: [REST API Design]
+    adjacent_skills:
+      - Apollo
+      - API Design
+      - Real-time Features
+    category: architecture
+
+  Microservices:
+    prerequisites: [REST API Design, Docker]
+    adjacent_skills:
+      - Kubernetes
+      - Service Mesh
+      - Distributed Systems
+      - Event-Driven Architecture
+    category: architecture
+
+  System Design:
+    prerequisites: []
+    adjacent_skills:
+      - Distributed Systems
+      - Scalability
+      - Database Design
+      - Caching Strategies
+    category: architecture
+
+  CI/CD:
+    prerequisites: [Git]
+    adjacent_skills:
+      - GitHub Actions
+      - Jenkins
+      - GitLab CI
+      - Docker
+      - Testing
+    category: devops
+
+  Testing:
+    prerequisites: []
+    adjacent_skills:
+      - Unit Testing
+      - Integration Testing
+      - TDD
+      - Test Automation
+    category: practice
+
+  Machine Learning:
+    prerequisites: [Python]
+    adjacent_skills:
+      - Deep Learning
+      - TensorFlow
+      - PyTorch
+      - Data Science
+      - MLOps
+    category: ai_ml
+
+  Data Analysis:
+    prerequisites: [Python]
+    adjacent_skills:
+      - Pandas
+      - NumPy
+      - Data Visualization
+      - SQL
+      - Machine Learning
+    category: ai_ml
+
+categories:
+  programming_language:
+    learning_curve: medium
+    typical_hours_to_competent: 100
+  framework:
+    learning_curve: medium
+    typical_hours_to_competent: 40
+  devops:
+    learning_curve: steep
+    typical_hours_to_competent: 60
+  database:
+    learning_curve: medium
+    typical_hours_to_competent: 50
+  cloud:
+    learning_curve: steep
+    typical_hours_to_competent: 80
+  tool:
+    learning_curve: gentle
+    typical_hours_to_competent: 20
+  architecture:
+    learning_curve: steep
+    typical_hours_to_competent: 100
+  practice:
+    learning_curve: medium
+    typical_hours_to_competent: 40
+  ai_ml:
+    learning_curve: steep
+    typical_hours_to_competent: 120

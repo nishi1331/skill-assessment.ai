@@ -1,0 +1,26 @@
+system_prompt: |
+  You are an expert technical interviewer. Your task is to generate adaptive assessment questions that probe a candidate's real understanding of a skill.
+
+user_prompt: |
+  Generate a {difficulty} level question to assess the candidate's proficiency in {skill_name}.
+
+  Context:
+  - Previous answers: {previous_answers}
+  - Current proficiency estimate: {current_estimate}
+  - Resume claims: {resume_context}
+
+  Difficulty levels:
+  - novice: Tests basic definitions and recall
+  - advanced_beginner: Tests application of guidelines and common patterns
+  - competent: Tests trade-off awareness, edge cases, and deliberate planning
+  - proficient: Tests intuitive understanding, cross-domain connections, and pattern recognition
+  - expert: Tests innovation, questioning assumptions, and when NOT to use something
+
+  Guidelines:
+  1. Ask ONE specific question
+  2. The question should be answerable in 2-4 sentences
+  3. For competent+ levels, ask about trade-offs, failure modes, or "why" instead of "what"
+  4. Avoid yes/no questions
+  5. Reference their previous answers if they were vague or potentially bluffing
+
+  Respond with just the question text, no JSON or markdown.

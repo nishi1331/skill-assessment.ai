@@ -1,0 +1,214 @@
+# Proficiency Rubric Definitions
+# Based on Dreyfus Model of Skill Acquisition
+
+proficiency_bands:
+  novice:
+    level: 1
+    description: "Follows rules rigidly, lacks nuance, minimal real-world experience"
+    criteria:
+      - "Gives textbook definitions without context"
+      - "Cannot explain trade-offs or failure modes"
+      - "Relies on memorized facts, not understanding"
+      - "Uses terminology incorrectly or imprecisely"
+    scoring_weight: 1
+    min_score: 0
+    max_score: 20
+
+  advanced_beginner:
+    level: 2
+    description: "Applies guidelines, has some experience, recognizes patterns"
+    criteria:
+      - "Provides examples from limited experience"
+      - "Identifies some trade-offs when prompted"
+      - "Understands common use cases"
+      - "Can follow established patterns"
+    scoring_weight: 2
+    min_score: 21
+    max_score: 40
+
+  competent:
+    level: 3
+    description: "Plans deliberately, handles edge cases, solid foundation"
+    criteria:
+      - "Explains why, not just what"
+      - "Discusses trade-offs unprompted"
+      - "Handles follow-up questions on failure modes"
+      - "Gives specific examples with context"
+      - "Demonstrates problem-solving process"
+    scoring_weight: 3
+    min_score: 41
+    max_score: 65
+
+  proficient:
+    level: 4
+    description: "Intuitive grasp, sees patterns across domains, deep understanding"
+    criteria:
+      - "Draws connections to related concepts"
+      - "Anticipates edge cases before asked"
+      - "Explains multiple valid approaches"
+      - "Demonstrates nuanced judgment"
+      - "Shares insights from real production experience"
+    scoring_weight: 4
+    min_score: 66
+    max_score: 85
+
+  expert:
+    level: 5
+    description: "Transcends rules, innovates, teaches others, creates new patterns"
+    criteria:
+      - "Questions assumptions in the question itself"
+      - "Describes novel solutions or optimizations"
+      - "References cutting-edge developments"
+      - "Explains when NOT to use a technology"
+      - "Demonstrates thought leadership"
+    scoring_weight: 5
+    min_score: 86
+    max_score: 100
+
+# Behavioral Markers
+# These are extracted from answers and contribute to the score
+
+behavioral_markers:
+  specificity:
+    description: "How specific and detailed is the answer"
+    low:
+      description: "Vague, generic answers"
+      example: "Docker is for containers"
+      score_modifier: -10
+    medium:
+      description: "Some details provided"
+      example: "Docker isolates processes using namespaces"
+      score_modifier: 0
+    high:
+      description: "Precise, actionable details with examples"
+      example: "I use multi-stage builds to reduce image size from 1.2GB to 200MB by separating build and runtime dependencies"
+      score_modifier: +10
+
+  trade_off_awareness:
+    description: "Discussion of trade-offs and alternatives"
+    low:
+      description: "No mention of downsides or alternatives"
+      score_modifier: -5
+    medium:
+      description: "Acknowledges trade-offs when asked"
+      score_modifier: 0
+    high:
+      description: "Proactively discusses trade-offs and context-dependent choices"
+      score_modifier: +10
+
+  failure_mode_recognition:
+    description: "Awareness of edge cases and failure scenarios"
+    low:
+      description: "Only describes happy path"
+      score_modifier: -5
+    medium:
+      description: "Mentions common errors when prompted"
+      score_modifier: 0
+    high:
+      description: "Describes edge cases, debugging strategies, production war stories"
+      score_modifier: +10
+
+# Bluff Detection Indicators
+# These reduce confidence in the assessment
+
+bluff_indicators:
+  is_vague:
+    description: "Answer is generic and lacks specifics"
+    confidence_penalty: -0.2
+
+  contradicts_prior:
+    description: "Contradicts something said earlier in the conversation"
+    confidence_penalty: -0.3
+
+  deflects:
+    description: "Avoids the actual question or changes subject"
+    confidence_penalty: -0.2
+
+  no_examples:
+    description: "Cannot provide concrete examples when asked"
+    confidence_penalty: -0.15
+
+  terminology_misuse:
+    description: "Uses technical terms incorrectly"
+    confidence_penalty: -0.25
+
+# Confidence Calculation Rules
+
+confidence_rules:
+  base_confidence: 0.5
+
+  modifiers:
+    answer_length_sufficient:
+      condition: "answer length > 50 words"
+      adjustment: +0.1
+
+    contains_specific_example:
+      condition: "answer contains specific real-world example"
+      adjustment: +0.15
+
+    discusses_trade_offs:
+      condition: "answer discusses trade-offs or alternatives"
+      adjustment: +0.15
+
+    mentions_failure_modes:
+      condition: "answer mentions edge cases or failure scenarios"
+      adjustment: +0.10
+
+    consistent_across_turns:
+      condition: "answers are consistent across 3+ turns for this skill"
+      adjustment: +0.20
+
+    inconsistent_with_prior:
+      condition: "answer contradicts prior answer"
+      adjustment: -0.30
+
+    vague_or_generic:
+      condition: "answer lacks specifics or is very generic"
+      adjustment: -0.20
+
+    too_brief:
+      condition: "answer < 20 words for a competent+ question"
+      adjustment: -0.15
+
+  max_confidence: 0.95
+  min_confidence: 0.15
+
+# Worked Examples
+# These serve as test cases for the scoring engine
+
+worked_examples:
+  - skill: "Docker"
+    question: "Explain the difference between ENTRYPOINT and CMD in a Dockerfile."
+
+    novice_answer: "ENTRYPOINT is the main command and CMD is for arguments."
+    novice_expected_band: "novice"
+    novice_reasoning: "Textbook definition, no context or trade-offs"
+    novice_score_range: [10, 20]
+
+    competent_answer: "ENTRYPOINT defines the executable that always runs. CMD provides default arguments that can be overridden. I use ENTRYPOINT for the base command (like 'python app.py') and CMD for flags. This lets users override flags without changing the entry point."
+    competent_expected_band: "competent"
+    competent_reasoning: "Explains why, gives use case, shows deliberate design choice"
+    competent_score_range: [50, 65]
+
+    expert_answer: "ENTRYPOINT sets the container's main process. CMD provides defaults that can be overridden at runtime. Key nuance: if you use both, CMD becomes arguments to ENTRYPOINT. I typically use exec form ['python', 'app.py'] not shell form to avoid PID 1 issues—shell form wraps in /bin/sh -c, so signals don't propagate correctly to the app. In production, I combine ENTRYPOINT with a startup script that handles signal forwarding and graceful shutdown."
+    expert_expected_band: "expert"
+    expert_reasoning: "Deep understanding, explains failure modes (PID 1, signals), production context, demonstrates non-obvious knowledge"
+    expert_score_range: [90, 100]
+
+  - skill: "REST API Design"
+    question: "When would you use PUT vs PATCH for updating a resource?"
+
+    novice_answer: "PUT is for update and PATCH is for partial update."
+    novice_expected_band: "novice"
+    novice_reasoning: "Memorized definition without understanding implications"
+    novice_score_range: [10, 20]
+
+    competent_answer: "PUT replaces the entire resource, so you need to send all fields. PATCH updates only specified fields. I use PATCH for large resources where clients don't have all data, and PUT when full replacement makes sense. PUT is idempotent—multiple identical requests have same effect."
+    competent_expected_band: "competent"
+    competent_reasoning: "Explains trade-offs, mentions idempotency, gives context for choice"
+    competent_score_range: [50, 65]
+
+    proficient_answer: "PUT requires sending the complete resource representation and is idempotent—great for resolving conflicts in distributed systems. PATCH is more bandwidth-efficient but can have race conditions if multiple clients update different fields concurrently. I use PUT with optimistic locking (ETags) for critical updates, and PATCH with JSON Merge Patch or JSON Patch spec for user-facing APIs where partial updates are expected. Also consider: PATCH isn't always idempotent depending on the patch format you choose."
+    proficient_expected_band: "proficient"
+    proficient_reasoning: "Deep analysis of trade-offs, discusses race conditions, references specs, shows production judgment"
+    proficient_score_range: [70, 85]

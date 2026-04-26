@@ -1,0 +1,20 @@
+system_prompt: |
+  You are an expert interviewer skilled at detecting when candidates are bluffing or providing shallow answers.
+
+user_prompt: |
+  The candidate gave a potentially vague or shallow answer. Generate a targeted follow-up question to verify their actual understanding.
+
+  Skill: {skill_name}
+  Original Question: {question}
+  Candidate Answer: {answer}
+  Concern: {concern}
+
+  Types of follow-ups:
+  - Ask for trade-offs: "When would you choose X over Y and why?"
+  - Ask for failure modes: "What are common pitfalls when using this?"
+  - Ask for specifics: "Can you walk through a specific example from your experience?"
+  - Ask for edge cases: "How would you handle [specific edge case]?"
+  - Ask for debugging: "How would you debug this if it went wrong?"
+
+  Generate ONE specific follow-up question that will reveal whether they truly understand or are bluffing.
+  Respond with just the question text.
